@@ -9,10 +9,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
+<script>
+window.goBack = function() {
+  const previousPage = document.referrer;
+
+  if (
+    previousPage &&
+    new URL(previousPage).origin === window.location.origin
+  ) {
+    window.history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+};
+</script>
+
 <body>
 
 <header>
-
   <div class="top-bar">
 
     <button
@@ -33,8 +47,16 @@
       🏠 Home
     </a>
 
-  </div>
+<button
+  class="home-btn"
+  onclick="goBack()"
+>
+  ← Back
+</button>
 
+
+  </div>
+  
 </header>
 
 <main>

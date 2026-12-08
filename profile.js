@@ -382,3 +382,28 @@ window.increaseStarPower = async function(){
 
   loadStarPower(currentCelebrityId);
 };
+
+
+// BACK TO PREVIOUS PAGE
+window.goBack = function() {
+
+  const previousPage = document.referrer;
+
+  // Verificar que la página anterior pertenezca
+  // al mismo sitio web
+  if (
+    previousPage &&
+    new URL(previousPage).origin === window.location.origin
+  ) {
+
+    window.history.back();
+
+  } else {
+
+    // Si el perfil se abrió directamente,
+    // regresar al inicio
+    window.location.href = "index.html";
+
+  }
+
+};

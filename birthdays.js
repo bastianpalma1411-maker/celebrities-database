@@ -489,3 +489,18 @@ function renderResults(list){
 
   results.innerHTML = html;
 }
+
+window.goBack = function() {
+
+  const previousPage = document.referrer;
+
+  if (
+    previousPage &&
+    new URL(previousPage).origin === window.location.origin
+  ) {
+    window.history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+
+};

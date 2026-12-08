@@ -128,3 +128,18 @@ function showZodiac() {
 
   document.getElementById("zodiacResults").innerHTML = "";
 }
+
+window.goBack = function() {
+
+  const previousPage = document.referrer;
+
+  if (
+    previousPage &&
+    new URL(previousPage).origin === window.location.origin
+  ) {
+    window.history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+
+};
